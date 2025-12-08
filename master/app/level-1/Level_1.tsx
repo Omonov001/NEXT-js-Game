@@ -230,7 +230,13 @@ function Level_1() {
   }, []);
 
   function top() {
-    const newY = buey.current - Pue;
+    if (!blue_player.current) return;
+
+    const oldY = buey.current;
+    buey.current -= Pue;
+
+    blue_player.current.style.top = buey.current + "px";
+    blue_player.current.style.transform = "rotate(-90deg)";
 
     const barriers = [
       barier.current,
@@ -243,20 +249,25 @@ function Level_1() {
       barier_8.current,
     ];
 
-    const collided = barriers.some(
-      (b) => b && isColliding(blue_player.current, b, buex.current, newY)
-    );
+    const collided = barriers.some(b => b && isColliding(blue_player.current, b));
 
-    if (!collided) {
-      buey.current = newY;
-      blue_player.current!.style.top = buey.current + "px"; // marginTop o‘rniga top
-      blue_player.current!.style.transform = "rotate(-90deg)";
+    if (collided) {
+      buey.current = oldY; // qaytar
+      blue_player.current.style.top = oldY + "px";
     }
   }
+
 
   function bottom() {
-    const newY = buey.current + Pue;
-    const barriers = [
+    if (!blue_player.current) return;
+
+    const oldY = buey.current;
+    buey.current += Pue;
+
+    blue_player.current.style.top = buey.current + "px";
+    blue_player.current.style.transform = "rotate(90deg)";
+
+    const barriers: (HTMLElement | null)[] = [
       barier.current,
       barier_2.current,
       barier_3.current,
@@ -264,23 +275,28 @@ function Level_1() {
       barier_5.current,
       barier_6.current,
       barier_7.current,
-      barier_8.current,
+      barier_8.current
     ];
 
-    const collided = barriers.some(
-      (b) => b && isColliding(blue_player.current, b, buex.current, newY)
-    );
+    const collided = barriers.some(b => b && isColliding(blue_player.current, b));
 
-    if (!collided) {
-      buey.current = newY;
-      blue_player.current!.style.top = buey.current + "px";
-      blue_player.current!.style.transform = "rotate(90deg)";
+    if (collided) {
+      buey.current = oldY;
+      blue_player.current.style.top = oldY + "px";
     }
   }
+
 
   function left() {
-    const newX = buex.current - Pue;
-    const barriers = [
+    if (!blue_player.current) return;
+
+    const oldX = buex.current;
+    buex.current -= Pue;
+
+    blue_player.current.style.left = buex.current + "px";
+    blue_player.current.style.transform = "rotate(-180deg)";
+
+    const barriers: (HTMLElement | null)[] = [
       barier.current,
       barier_2.current,
       barier_3.current,
@@ -288,23 +304,29 @@ function Level_1() {
       barier_5.current,
       barier_6.current,
       barier_7.current,
-      barier_8.current,
+      barier_8.current
     ];
 
-    const collided = barriers.some(
-      (b) => b && isColliding(blue_player.current, b, newX, buey.current)
-    );
 
-    if (!collided) {
-      buex.current = newX;
-      blue_player.current!.style.left = buex.current + "px"; // marginLeft o‘rniga left
-      blue_player.current!.style.transform = "rotate(-180deg)";
+    const collided = barriers.some(b => b && isColliding(blue_player.current, b));
+
+    if (collided) {
+      buex.current = oldX;
+      blue_player.current.style.left = oldX + "px";
     }
   }
+
 
   function right() {
-    const newX = buex.current + Pue;
-    const barriers = [
+    if (!blue_player.current) return;
+
+    const oldX = buex.current;
+    buex.current += Pue;
+
+    blue_player.current.style.left = buex.current + "px";
+    blue_player.current.style.transform = "rotate(0deg)";
+
+    const barriers: (HTMLElement | null)[] = [
       barier.current,
       barier_2.current,
       barier_3.current,
@@ -312,42 +334,33 @@ function Level_1() {
       barier_5.current,
       barier_6.current,
       barier_7.current,
-      barier_8.current,
+      barier_8.current
     ];
 
-    const collided = barriers.some(
-      (b) => b && isColliding(blue_player.current, b, newX, buey.current)
-    );
 
-    if (!collided) {
-      buex.current = newX;
-      blue_player.current!.style.left = buex.current + "px";
-      blue_player.current!.style.transform = "rotate(0deg)";
+    const collided = barriers.some(b => b && isColliding(blue_player.current, b));
+
+    if (collided) {
+      buex.current = oldX;
+      blue_player.current.style.left = oldX + "px";
     }
   }
 
-  function isColliding(
-    a: HTMLElement | null,
-    b: HTMLElement | null,
-    newX?: number,
-    newY?: number
-  ) {
+
+  function isColliding(a, b) {
     if (!a || !b) return false;
     const A = a.getBoundingClientRect();
     const B = b.getBoundingClientRect();
 
-    const left = newX !== undefined ? newX : A.left;
-    const top = newY !== undefined ? newY : A.top;
-    const right = newX !== undefined ? newX : A.right;
-    const bottom = newY !== undefined ? newY : A.bottom
-
     return !(
-      right < B.left ||
-      left > B.right ||
-      bottom < B.top ||
-      top > B.bottom
+      A.right < B.left ||
+      A.left > B.right ||
+      A.bottom < B.top ||
+      A.top > B.bottom
     );
   }
+
+
 
   function shoots() {
     const Knife2 = blue_player_knife.current!;
@@ -377,16 +390,30 @@ function Level_1() {
     }, 100);
   }
   useEffect(() => {
-    if (!blue_player.current) return;
 
-    const moveInterval = setInterval(() => {
-      if (blue_player_number === 1) top();
-      else if (blue_player_number === 2) bottom();
-      else if (blue_player_number === 3) left();
-      else if (blue_player_number === 4) right();
-    }, 100);
+    const maydoncha = maydon.current!.getBoundingClientRect();
+    const black_player_cha = black_player.current!.getBoundingClientRect();
 
-    return () => clearInterval(moveInterval);
+    const tek =
+      maydoncha.left < black_player_cha.right &&
+      maydoncha.right > black_player_cha.left &&
+      maydoncha.top < black_player_cha.bottom &&
+      maydoncha.bottom > black_player_cha.top
+
+    if (tek) {
+      if (!blue_player.current) return;
+
+      const moveInterval = setInterval(() => {
+        if (blue_player_number === 1) top();
+        else if (blue_player_number === 2) bottom();
+        else if (blue_player_number === 3) left();
+        else if (blue_player_number === 4) right();
+      }, 100);
+
+      return () => clearInterval(moveInterval);
+    }
+
+
   }, [blue_player_number]);
 
   return (

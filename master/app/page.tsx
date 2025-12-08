@@ -5,33 +5,23 @@ import Link from "next/link";
 
 function page() {
   return (
-    <div className="der">
-      <Image
-        className="MenuImage"
-        src={"/MenuImage.png"}
-        alt=""
-        width={100000000}
-        height={100000000}
-      />
-      <div className="Menu">
-        <Link href={"/game-vs"}>
-          <button className="btn_3">PLAYER vs PLAYER</button>
-        </Link>
-        <Link href={"/game-vs-bot"}>
-          <button className="btn_3">PLAYER vs BOT</button>
-        </Link>
-        <Link href={"/game-vs-tp-bt"}>
-          <button className="btn_4">TWO PLAYERS vs TWO BOTS</button>
-        </Link>
-        <Link href={"/Settings"}>
-          <button className="Sbtn btn_3 ">Settings</button>
-        </Link>
-        <Link href={"/load"}>
-        <button className="btn_3">Load</button>
-        </Link>
-        <button className="Pm btn_3">PLAY/music</button>
+    <>
+      <div className="s_s">
+        <Link href={"/Settings"} >
+          <button className="btn-3">Settings</button>
+        </ Link>
       </div>
-    </div>
+      <div className="Menu-1">
+        <Image className="imgc" src={"/Game.png"} alt="Error" width={1000} height={1000} />
+        <Link href={"/mortal-combat"}>
+          <button className="btn">MORTAL COMBAT</button>
+        </Link>
+        <Link href={"/horror-game"}>
+          <button className="btn">Horror Game</button>
+        </Link>
+      </div>
+
+    </>
   );
 }
 

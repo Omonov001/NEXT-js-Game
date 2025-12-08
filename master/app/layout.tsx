@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     if (!audioRef.current) {
       const audio = new Audio(musicSrc);
       audio.loop = true;
-      audio.volume = 0.2;
+      audio.volume = 0.1;
       audioRef.current = audio;
     }
   }, []);

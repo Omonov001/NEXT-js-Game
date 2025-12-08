@@ -89,7 +89,7 @@ function GameVsClient() {
         black_player.current!.style.marginLeft = bckx + "px";
         black_player.current!.style.transform = "rotate(0deg)";
       }
-      if (keys["e"]) {
+      if (keys["v"]) {
         const Knife = black_player_knife.current!;
         const Player2 = blue_player.current!;
         const Player = black_player.current!;
@@ -138,7 +138,7 @@ function GameVsClient() {
         blue_player.current!.style.marginLeft = buex + "px";
         blue_player.current!.style.transform = "rotate(0deg)";
       }
-      if (keys["7"]) {
+      if (keys["0"]) {
         const Knife2 = blue_player_knife.current!;
         const Player2 = blue_player.current!;
         const Player = black_player.current!;
